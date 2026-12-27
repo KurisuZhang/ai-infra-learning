@@ -1,0 +1,5 @@
+# Tier 1: Local Mac (Apple Silicon CPU/MPS) & Linux CPU core dependencies
+# Install with: uv pip install -r requirements.txt
+numpy>=2.0.0
+torch>=2.5.0
+pytest>=8.0.0

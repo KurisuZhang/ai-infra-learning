@@ -1,0 +1,45 @@
+# ============================================================================
+# Copyrighted / Local Reference Books & Personal Watermarked PDFs (NEVER PUSH!)
+# ============================================================================
+*.pdf
+*.PDF
+
+# ============================================================================
+# Python Virtual Environments, Caches & Test Artifacts
+# ============================================================================
+labs/.venv/
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# ============================================================================
+# Frontend / Node Build & Dependency Artifacts
+# ============================================================================
+web/node_modules/
+node_modules/
+web/dist/
+dist/
+web/.vite/
+.vite/
+
+# ============================================================================
+# OS, Editor, Logs & Local Secrets
+# ============================================================================
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.local
+.env.*.local
+*.swp
+*.swo
+.vscode/
+.idea/

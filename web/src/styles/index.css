@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  body {
+    font-family:
+      'Inter',
+      'PingFang SC',
+      'Hiragino Sans GB',
+      'Noto Sans SC',
+      system-ui,
+      -apple-system,
+      sans-serif;
+  }
+
+  code,
+  pre,
+  kbd {
+    font-family:
+      'JetBrains Mono',
+      'Fira Code',
+      ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      monospace;
+  }
+}
+
+/* Tabular figures for metrics & interactive simulators */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* KaTeX editorial refinements */
+.katex-display {
+  margin: 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.35rem 0;
+}
+
+.katex {
+  font-size: 1.03em;
+}
+
+.dark .katex {
+  color: #e5e7eb;
+}
+
+/* Subtle editorial scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(113, 113, 122, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(113, 113, 122, 0.48);
+}
+
+/* Subtle paper grid pattern for editorial hero */
+.editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(67, 56, 202, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(67, 56, 202, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.dark .editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(34, 211, 238, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 211, 238, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}

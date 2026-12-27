@@ -1,0 +1,831 @@
+{
+  "generatedAt": "2026-12-27",
+  "methodology": "面向具备扎实 CS/ML/DL 基础的计算机本硕学习者，以「快速跃迁至 2025–2026 主流通用 AI Infra 体系，并重点深耕现代推理系统优化（Inference Optimization）」为审计准绳。我们对全部 8 份用户提供资料进行了一手内容核查（含两份本地 PDF 原文目录与核心章节审读、6 份线上站/GitHub 仓库结构与更新状态核验），并围绕五大技术模块主动检索验证了 10 份 2025–2026 国际一线开源教材、技术博客与可运行实验仓库。每份资料按四个维度进行 1–5 分量化打分：freshness（2025–2026 前沿度，是否覆盖 MLA/MoE/FP8-FP4/Blackwell/vLLM V1/PD 分离/FSDP2/GRPO 等现代范式）、engineeringDepth（系统与硬件工程深度，是否触及访存带宽、Kernel、通信拓扑与真实 Profiling）、theoryRigor（定量推导与原理严谨度，是否有 Roofline/通信量/显存账本建模）、reproducibility（可复现与动手实验价值，是否配套单元测试、Notebook、Benchmark 或极简引擎代码）；据此给出「精选主干 / 局部精读 / 重磅补充 / 过时/偏应用剔除」四档裁决。",
+  "items": [
+    {
+      "id": "ai-infra-book",
+      "title": "深入理解 AI Infra：量化分析与系统设计（李博杰 v1.0，本地 PDF）",
+      "urlOrPath": "/Users/lin/Desktop/ai-infra/AI-Infra-Book.pdf",
+      "origin": "user_provided",
+      "year": "2026",
+      "verdict": "keep_core",
+      "verdictLabel": "精选主干",
+      "scores": {
+        "freshness": 5,
+        "engineeringDepth": 5,
+        "theoryRigor": 5,
+        "reproducibility": 4
+      },
+      "modules": [
+        "mod1",
+        "mod2",
+        "mod3",
+        "mod4",
+        "mod5"
+      ],
+      "summary": "极具 Hennessy & Patterson 量化体系结构风格的 2026 年中文 AI Infra 旗舰教材（536 页，v1.0 2026 年 10 月），贯穿 Qwen3、DeepSeek-V3/V4/V4.1、H100/H20/RTX PRO 6000 Blackwell 96GB/GB200 NVL72 与 Ascend UB 的真实字节级与微秒级账本分析。尤其第 8–9 章推理优化/分布式推理（Chunked Prefill、PD/AF 分离、EP 负载均衡、KV 池化）与第 10 章训练/RL 训推一致性（verl、异步过期率阈值、MoE Routing Replay）直击 2026 年工业前沿，是全栈建立量化直觉的第一主干。",
+      "keepParts": [
+        "第 1–3 章：量化估算方法论、GQA/MLA/MoE 算力与 KV 账本、多轮 Agent 与 RL 负载建模",
+        "第 4–7 章：GPU/Blackwell 加速器微架构、算子分块/融合/CUDA Graph、超节点六种并行与 NVLink/UB、RDMA/RoCE 数据中心网络",
+        "第 8–9 章（Mod 4 必读）：批处理与 Chunked Prefill 时间线推导、PagedAttention/Prefix Caching、量化与推测解码、PD/AF 分离异构配比、EP 专家复制与 KV 共享路由",
+        "第 10 章（Mod 5 必读）：ZeRO 显存生命周期峰值、1F1B/Zero-Bubble/DualPipe 通信重叠、Checkpoint 容错数学模型，以及 10.5 节 RL 训练反馈循环、共享显存切换峰值排序与 MoE 路由重放"
+      ],
+      "dropOrCautionParts": [
+        "第 11 章（Agent 沙箱与共享资源池调度）与第 12 章（端边云协同/广域网/无线链路）偏离数据中心核心 GPU 训练与推理主线，第一轮学习可跳过或按需速览",
+        "作者在致谢中坦承 v1.0 为重度借助 AI Agent 调研并初稿生成的版本，阅读 DeepSeek V4/V4.1 等极前沿案例数字时建议结合配套仓库与原始技术报告交叉核验",
+        "全书聚焦系统级量化建模与实验记录复算，不手把手教授 CUDA C++/Triton 算子逐行编码，必须与 hugging-infra 或 aispe 动手实验仓库搭配使用"
+      ],
+      "bestForLabs": [
+        "配套开源仓库 https://github.com/bojieli/ai-infra-book 中的各章量化计算脚本、芯片/模型参数表与复算实验",
+        "第 2/8/9/10 章章末「常见误区」与「习题与实验」（如习题 10-1/10-3/10-4 手算与本地 Python 验证）"
+      ]
+    },
+    {
+      "id": "aispe",
+      "title": "AI Systems Performance Engineering 中英双语站（Chris Fregly O'Reilly 原著 + 官方 Benchmark 仓库）",
+      "urlOrPath": "https://aispe.notlate.cn/",
+      "origin": "user_provided",
+      "year": "2025-2026",
+      "verdict": "keep_core",
+      "verdictLabel": "精选主干",
+      "scores": {
+        "freshness": 5,
+        "engineeringDepth": 5,
+        "theoryRigor": 4,
+        "reproducibility": 5
+      },
+      "modules": [
+        "mod2",
+        "mod3",
+        "mod4",
+        "mod5"
+      ],
+      "summary": "O'Reilly 千页级重磅新作（2025 底/2026 出版）的完整 20 章中英双语阅读与笔记站，配套 Chris Fregly 官方代码库 `cfregly/ai-performance-engineering`，覆盖 Hopper/Blackwell 硬件、CUDA Kernel 极致调优、Warp Specialization、CUDA Graph、torch.compile/Triton 及大规模多节点分布式推理（含 PD 分离、KV 调优与 DeepSeek 案例）。它完美补足了 `AI-Infra-Book` 在底层 CUDA/PyTorch Profiling 与实操调优清单上的空白。",
+      "keepParts": [
+        "Ch 2 & Ch 4：Grace Blackwell / NVLink / NVSwitch 硬件与分布式网络通信调优",
+        "Ch 6–11（Mod 2 必读）：GPU 架构与 Occupancy、显存合并访问、Micro-Tiling 与 CUTLASS、Warp Specialization/Persistent Kernel、CUDA Streams 与 CUDA Graphs",
+        "Ch 13–14（Mod 2/5 必读）：PyTorch Profiling（NVTX/HTA）、torch.compile/Inductor 与 OpenAI Triton 算子开发",
+        "Ch 15–19（Mod 4 必读）：多节点推理路由、大规模推理 Profiling/Debugging、Disaggregated Prefill/Decode、KV Cache 调优与 175+ 项优化清单"
+      ],
+      "dropOrCautionParts": [
+        "Ch 3（Linux OS/Docker/Kubernetes GPU 运维调优）与 Ch 5（GPU 存储 I/O）偏基础设施运维，转型首轮可跳过，遇到真实集群瓶颈时再回查",
+        "Ch 14 中的 PyTorch XLA / TPU 后端章节若专注 NVIDIA GPU 技术栈可直接略过",
+        "aispe.notlate.cn 为社区维护的双语翻译与笔记站，涉及具体 CUDA/Triton API 细节与基准运行命令时务必以原版英文及官方 GitHub 仓库 cfregly/ai-performance-engineering 为准"
+      ],
+      "bestForLabs": [
+        "官方代码与评测套件 https://github.com/cfregly/ai-performance-engineering（通过 `python -m cli.aisp bench` 逐章运行 baseline vs optimized 性能对比）",
+        "Ch 6–11 CUDA Kernel / CUDA Graph 基准实验与 Ch 15–18 推理 Profiling 实验"
+      ]
+    },
+    {
+      "id": "ai-infra-handbook",
+      "title": "AI-Infra-Handbook：从大模型到推理优化（sunxiaohui2025）",
+      "urlOrPath": "https://ai-infra-handbook.sunxiaohui2022.workers.dev/",
+      "origin": "user_provided",
+      "year": "2025-2026",
+      "verdict": "keep_core",
+      "verdictLabel": "精选主干",
+      "scores": {
+        "freshness": 5,
+        "engineeringDepth": 4,
+        "theoryRigor": 4,
+        "reproducibility": 5
+      },
+      "modules": [
+        "mod1",
+        "mod2",
+        "mod3",
+        "mod4"
+      ],
+      "summary": "极度契合本路线「重度聚焦推理优化」目标的 2025–2026 中文交互式开源书稿（6 章 20 篇 153 讲，Astro + MDX 交互组件，仓库 `sunxiaohui2025/AI-Infra-Handbook`）。每一讲都落实到显存/带宽/延迟工程账本，涵盖 MLA、FP8/FP4 位级表示、MLA DP-Attention、PD 分离模拟器（`PDCompare`/`PDRatioGrid`），并自带第 5 章手写迷你推理引擎 `miniinfer`（第 123–131 讲）及 `nano-vllm` 源码拆解。",
+      "keepParts": [
+        "第 2 章现代 LLM 架构篇（第 36–44 讲）：RoPE/GQA/MLA/MoE 及其对推理 KV 与显存的真实工程账",
+        "第 3 章单机推理：硬件 Roofline、KV Cache、Continuous Batching、PagedAttention、Prefix Cache、量化（FP8/FP4/INT4）与投机解码",
+        "第 4 章分布式推理：集合通信、TP/EP、MLA 场景下的 DP-Attention 以及第 112 讲 PD 分离架构与交互模拟器",
+        "第 5 章推理引擎实践（极高价值）：第 16 篇手写迷你推理引擎 `miniinfer`（第 123–131 讲）、第 17 篇 `nano-vllm` 源码精读、第 18 篇 vLLM/SGLang 架构对比"
+      ],
+      "dropOrCautionParts": [
+        "第 1 章数学基础（向量/矩阵乘法）与第 2 章前段基础神经网络对具备 CS 本硕+DL 基础的读者过于浅显，建议直接按站内「Infra 快速路线」跳过",
+        "第 6 章「芯模适配与调优」侧重非 CUDA/国产芯片迁移，若聚焦通用 NVIDIA GPU 生态可列为延伸选读",
+        "全书重心在推理侧，几乎不涵盖大规模预训练容错（Mod 5）与 GRPO/verl 等现代 RL 后训练 Infra，需由 AI-Infra-Book、Ultra-Scale Playbook 与 verl 补齐"
+      ],
+      "bestForLabs": [
+        "配套开源仓库 https://github.com/sunxiaohui2025/AI-Infra-Handbook 中的 `miniinfer` 手写推理引擎（含权重加载、KV Cache、Continuous Batching、Paged KV、Prefix Cache、量化、投机解码与耗时 Profile）",
+        "站内交互式工程账本模拟器（浮点数位级查看器、`PDCompare`、`PDRatioGrid`）与第 17 篇 `nano-vllm` 源码对照实验"
+      ]
+    },
+    {
+      "id": "hugging-infra",
+      "title": "Hugging-Infra 模型之下（Datawhale，PyTorch / Triton / CUDA 实战仓库）",
+      "urlOrPath": "https://github.com/datawhalechina/hugging-infra",
+      "origin": "user_provided",
+      "year": "2025-2026",
+      "verdict": "keep_core",
+      "verdictLabel": "精选主干",
+      "scores": {
+        "freshness": 4,
+        "engineeringDepth": 4,
+        "theoryRigor": 4,
+        "reproducibility": 5
+      },
+      "modules": [
+        "mod1",
+        "mod2",
+        "mod4",
+        "mod5"
+      ],
+      "summary": "Datawhale 推出的大模型底层「刷题式（LeetCode 风格）」代码实战仓库（原名 `llm-algo-leetcode`，已正式更名整合至此），以可运行的 Jupyter Notebook + 单元测试贯穿 PyTorch、Triton 与 CUDA C++。其 Part 03 Triton 算子专题（布局、Fused SwiGLU、PagedAttention、量化、编译产物）与 Part 04 CUDA 显存池/性能对比极适合作为从算法写代码过渡到写底层算子的第一动手阵地。",
+      "keepParts": [
+        "Part 01（硬件、数学与系统）：数值精度、GPU 访存层次、通信与并行基础原理",
+        "Part 02（PyTorch 算法实战）：通过 Notebook 与单元测试手写验证 Transformer/MoE、KV Cache、Continuous Batching、量化与 SFT/LoRA",
+        "Part 03（`03_Triton_Kernels`，核心必做）：Triton 内存布局与访存、Fused SwiGLU、PagedAttention、量化算子、内存模型调试与编译产物（TTIR/PTX）剖析",
+        "Part 04（`04_CUDA_and_System_Optimization`）：显存池与 VRAM 管理（12 号）、CUDA vs Triton vs PyTorch 性能实测对比（18 号）及 Profiling"
+      ],
+      "dropOrCautionParts": [
+        "Part 00（Python、PyTorch 张量与自动求导基础）对已有 DL 基础的本硕学生完全冗余，直接跳过",
+        "跨节点 RDMA 网络拓扑、Blackwell NVFP4、大规模 PD 分离与 verl/OpenRLHF 级 RL Infra 覆盖较浅，多机系统深度需由 AI-Infra-Book、DeepSeek 开源套件与 verl 补足",
+        "注意：用户清单中的 `llm-algo-leetcode` 是本仓库的旧名称/旧文档入口，务必统一以本仓库最新版为准，避免重复学习"
+      ],
+      "bestForLabs": [
+        "使用仓库根目录 `cnb/environment-gpu.yml` 在单卡 GPU 上通关 `03_Triton_Kernels/` 全部核心 Notebook（重点做 02/03/14/17/18 及 PagedAttention）",
+        "在 `04_CUDA_and_System_Optimization/` 中完成显存池管理与 `18_CUDA_vs_Triton_vs_PyTorch.ipynb` 基准测试"
+      ]
+    },
+    {
+      "id": "llm-internals",
+      "title": "大模型原理与架构 / How LLMs Work（yeasy/llm_internals）",
+      "urlOrPath": "https://yeasy.gitbook.io/llm_internals",
+      "origin": "user_provided",
+      "year": "2025-2026",
+      "verdict": "selective",
+      "verdictLabel": "局部精读",
+      "scores": {
+        "freshness": 4,
+        "engineeringDepth": 3,
+        "theoryRigor": 4,
+        "reproducibility": 3
+      },
+      "modules": [
+        "mod1",
+        "mod4",
+        "mod5"
+      ],
+      "summary": "结构清晰、紧跟 2025–2026 演进的大模型原理与推理架构中文电子书（GitHub 同步维护 `yeasy/llm_internals`），覆盖 RoPE、GQA/MLA 潜向量压缩、DeepSeek-V3 MoE、推理调度循环、受限解码（Constrained Decoding）、存算分离以及 NVFP4/SSM 前瞻。但该书偏重概念数学推导与零依赖 CPU 教学脚本，缺乏真实 GPU Kernel/NCCL/Profiling 工程深度，定位为快速补齐架构与服务概念的「局部精读」辅助读物。",
+      "keepParts": [
+        "第 10 章（`10_inference_optimization`）：推理访存/计算瓶颈、10.2 节 GQA/MLA KV Cache 压缩数学推导、量化与 10.6 节投机解码",
+        "第 11 章（`11_serving`）：11.2 连续批处理、11.3 调度循环、11.4 KV 内存管理、11.7 受限解码（结构化输出 FSM）与 11.9 存算/PD 分离架构",
+        "第 13.3 节与第 14 章（`14_future_trends`）：DeepSeek-V3/MoE 张量形状拆解（14.2）与 NVFP4/SSM 演进评判（14.9）"
+      ],
+      "dropOrCautionParts": [
+        "第 1–4 章（RNN/CNN 演进、标准 Attention 与 Transformer 基础）对有 DL 基础的学习者属于重复入门，快速扫过即可",
+        "第 12 章（Encoder-only / BERT 系列模型）在 2026 年主流 Decoder-only AI Infra 路线中优先级极低，建议跳过",
+        "配套 `examples/` 均为零权重 CPU 教学演示脚本，不能替代真实 GPU 算子与推理引擎压测，切勿误将其当成生产级性能实验"
+      ],
+      "bestForLabs": [
+        "在 Mac CPU 上快速运行 https://github.com/yeasy/llm_internals `examples/` 目录下的 MLA、KV Cache 与 Speculative Decoding 极简教学脚本验证数学公式"
+      ]
+    },
+    {
+      "id": "ai-infra-guide",
+      "title": "AIInfraGuide：AI Infra 全栈学习路线与大厂面试宝典（caomaolufei）",
+      "urlOrPath": "https://caomaolufei.github.io/AIInfraGuide/guides/ai-infra%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF/",
+      "origin": "user_provided",
+      "year": "2025-2026",
+      "verdict": "selective",
+      "verdictLabel": "局部精读",
+      "scores": {
+        "freshness": 4,
+        "engineeringDepth": 3,
+        "theoryRigor": 3,
+        "reproducibility": 2
+      },
+      "modules": [
+        "mod2",
+        "mod3",
+        "mod4"
+      ],
+      "summary": "由国内一线大厂 AI Infra 工程师维护的高人气中文路线图与面试知识库（3.7k+ Stars，收录 60+ 公司 180+ 场 AI Infra 真题），以「先白话后术语」串联 CUDA 经典算子、NCCL/FSDP/3D 并行与 vLLM/PagedAttention/PD 分离。但它本质上是文档综述与求职题库而非可复现实验仓库，量化严谨度不及 `AI-Infra-Book`、工程代码不及 `aispe`/`hugging-infra`，最适合作为学习导航清单与面试查漏补缺工具。",
+      "keepParts": [
+        "AI Infra 学习路线总览与知识图谱（用于对齐求职岗位能力矩阵与查漏补缺）",
+        "模块二经典 CUDA 算子（Reduce/GEMM/Softmax/FlashAttention）与 Nsight 工具链白话入门导读",
+        "模块四 vLLM 源码主线、PagedAttention 与 PD 分离核心考点梳理",
+        "面试宝典（完成主干学习与实战后，针对字节/阿里/腾讯/NVIDIA/独角兽高频真题做口述与推导演练）"
+      ],
+      "dropOrCautionParts": [
+        "模块一前置知识（C++/Python、基础 Transformer、PyTorch 基础）过于入门，直接跳过",
+        "缺乏可一键运行对比的 Benchmark/单元测试工程套件，不可当作主干实战教材，避免陷入「只背八股文、没写过 Triton/没抓过 Nsight Trace」的陷阱",
+        "对 2025–2026 现代后训练 RL Infra（verl/GRPO/训推一致性）、Blackwell FP4/FA4 与 MoE 大规模 EP 通信库（DeepEP）覆盖深度有限"
+      ],
+      "bestForLabs": [
+        "将「面试宝典」中的算子/分布式/vLLM 真题转化为自检 Checklist，在完成 hugging-infra 与 nano-vllm 实验后对照复盘"
+      ]
+    },
+    {
+      "id": "llm-algo-leetcode",
+      "title": "大模型算法与系统教程旧站（llm-algo-leetcode — 已更名为 hugging-infra）",
+      "urlOrPath": "https://datawhalechina.github.io/llm-algo-leetcode/",
+      "origin": "user_provided",
+      "year": "2025",
+      "verdict": "outdated_or_offtopic",
+      "verdictLabel": "过时/偏应用剔除",
+      "scores": {
+        "freshness": 3,
+        "engineeringDepth": 3,
+        "theoryRigor": 3,
+        "reproducibility": 3
+      },
+      "modules": [
+        "mod1",
+        "mod2",
+        "mod4"
+      ],
+      "summary": "重要去重核查发现：该链接对应 Datawhale 的《大模型算法与系统教程》（原名 `llm-algo-leetcode`），但项目已正式更名并全面演进升级为清单中的另一仓库 `datawhalechina/hugging-infra`（新文档站 `hugging-infra.datawhale.cc`）。继续使用旧站点会导致目录结构滞后、与新版 `hugging-infra` 重复刷题，因此从学习主线中直接剔除旧入口，所有内容统一归并至 `hugging-infra`。",
+      "keepParts": [
+        "无独立于 hugging-infra 之外的保留章节——其全部核心算法、Triton 与 CUDA 练习均已迁移升级至 datawhalechina/hugging-infra"
+      ],
+      "dropOrCautionParts": [
+        "整个旧 URL 入口属于重复且滞后的历史别名，直接剔除，统一切换到 `https://github.com/datawhalechina/hugging-infra` 及其最新文档站",
+        "旧版目录中部分零散的数据工程与早期纯算法题已在新版 Part 00–05 体系中重构，切勿两份并行阅读浪费时间"
+      ],
+      "bestForLabs": [
+        "全部实验统一迁移至 `hugging-infra` 仓库执行（见 `hugging-infra` 条目）"
+      ]
+    },
+    {
+      "id": "hands-on-llms-pdf",
+      "title": "图解大模型：生成式 AI 原理与实战（Jay Alammar 等，李博杰译，2025-05 本地 PDF）",
+      "urlOrPath": "/Users/lin/Desktop/ai-infra/图解大模型_生成式AI原理与实战_Jay_Alammar,_Maartey.pdf",
+      "origin": "user_provided",
+      "year": "2024-2025",
+      "verdict": "outdated_or_offtopic",
+      "verdictLabel": "过时/偏应用剔除",
+      "scores": {
+        "freshness": 2,
+        "engineeringDepth": 1,
+        "theoryRigor": 2,
+        "reproducibility": 3
+      },
+      "modules": [
+        "mod1",
+        "mod5"
+      ],
+      "summary": "英文原版成书于 2024 年（中文版 2025 年 5 月，409 页），是极佳的视觉化 LLM 应用入门书，但对转型 2026 AI Infra 而言严重偏应用且部分技术栈已过时：全书 12 章中有 8 章（第 4–11 章，占比近 70%）聚焦传统 NLP、Prompt、LangChain、RAG、BLIP-2 与 BERT/SetFit，几乎不含 Roofline、GPU 微架构、Triton/CUDA、分布式并行或现代推理引擎底层原理。仅建议花 1–2 小时速览第 3 章、第 12 章与中文版新增附录「图解 DeepSeek-R1」，其余整块剔除。",
+      "keepParts": [
+        "第 3 章（p.93–122）：KV Cache、GQA、FlashAttention 概念、RMSNorm、SwiGLU 与 RoPE 精美图解（仅作 30 分钟直观热身）",
+        "第 12 章（p.338–369）：SFT、LoRA/QLoRA（PEFT+bitsandbytes）与 DPO 直观概念与高频调包流程",
+        "附录 A：图解 DeepSeek-R1（p.370–380）——冷启动 SFT、R1-Zero 规则验证 RL 与蒸馏流程的可视化梳理，及译者序「大模型面试 60 问」"
+      ],
+      "dropOrCautionParts": [
+        "第 4–11 章（文本分类 T5、BERTopic 聚类、提示工程、LangChain 旧版 Chain/ReAct、语义搜索与 RAG、CLIP/BLIP-2、SBERT/TSDAE、BERT/SetFit 命名实体识别）完全属于传统 NLP 与应用开发层，对 AI Infra 零核心增益，整块剔除",
+        "第 1–2 章分词与词嵌入历史回顾（Bag-of-Words/Word2Vec）对 CS 本硕学习者过于入门",
+        "示例模型与工具（Phi-3-mini、TinyLlama-1.1B、T5、BLIP-2、LangChain 旧 API）停留在 2023–2024 年代，且完全没有 MLA、MoE、FP8/FP4、PagedAttention、Continuous Batching、FSDP2 或 verl 等现代系统知识"
+      ],
+      "bestForLabs": [
+        "无需复现书中 Ch 4–11 的 Colab 应用脚本；仅可快速浏览 Ch 12 的 QLoRA/DPO 配置直觉后立即转入 CS336 / hugging-infra / verl 实战"
+      ]
+    },
+    {
+      "id": "stanford-cs336",
+      "title": "Stanford CS336: Language Modeling from Scratch（斯坦福 2025/2026 全栈硬核课程与作业）",
+      "urlOrPath": "https://cs336.stanford.edu/",
+      "origin": "newly_discovered",
+      "year": "2025-2026",
+      "verdict": "recommended_addition",
+      "verdictLabel": "重磅补充",
+      "scores": {
+        "freshness": 5,
+        "engineeringDepth": 5,
+        "theoryRigor": 5,
+        "reproducibility": 5
+      },
+      "modules": [
+        "mod1",
+        "mod2",
+        "mod3",
+        "mod5"
+      ],
+      "summary": "全球公认 2025–2026 年含金量最高的大学级 LLM Systems 实战课程（仓库 `github.com/stanford-cs336`，采用现代 `uv` + `pytest` 工程脚手架）。五大编程作业直接要求学生从零手写 BPE/RoPE/SwiGLU Transformer、Triton FlashAttention-2、DDP 与优化器状态分片、IsoFLOPs Scaling Laws 拟合，以及 DeepSeek-R1 风格的数学验证 GRPO RL 后训练。",
+      "keepParts": [
+        "Assignment 1 (`assignment1-basics`)：不调包从零实现 BPE 分词器、RMSNorm/SwiGLU/RoPE Decoder-only Transformer 与 AdamW 训练闭环",
+        "Assignment 2 (`assignment2-systems`，核心必做)：Profiling Harness、Triton 手写 FlashAttention-2 前反向、手写 DDP 通信重叠与 Optimizer State Sharding（ZeRO-1）",
+        "Assignment 3 (`assignment3-scaling`)：IsoFLOPs 算力最优 Scaling Law 量化建模",
+        "Assignment 5 (`assignment5-alignment`，Mod 5 核心)：SFT 推理轨迹、Expert Iteration 与数学可验证奖励 GRPO 强化学习实现"
+      ],
+      "dropOrCautionParts": [
+        "Assignment 4 (`assignment4-data`，Common Crawl 清洗/MinHash 去重) 偏预训练数据工程而非核心 GPU Infra，时间紧张时可跳过",
+        "课程聚焦训练、算子与对齐，大规模在线推理服务（vLLM/SGLang/PD 分离）覆盖较少，需由 Mod 4 专项资料补足"
+      ],
+      "bestForLabs": [
+        "https://github.com/stanford-cs336/assignment1-basics（Mac/CPU 即可跑通全部 pytest 单元测试）",
+        "https://github.com/stanford-cs336/assignment2-systems（单卡/多卡 GPU 实现 Triton FlashAttention-2 与 DDP/ZeRO-1 并冲击 Leaderboard）",
+        "https://github.com/stanford-cs336/assignment5-alignment（单卡 GPU 复现 GRPO 推理 RL 闭环）"
+      ]
+    },
+    {
+      "id": "jax-scaling-book",
+      "title": "How to Scale Your Model（Google DeepMind / JAX 团队《Scaling Book》）",
+      "urlOrPath": "https://jax-ml.github.io/scaling-book/",
+      "origin": "newly_discovered",
+      "year": "2025-2026",
+      "verdict": "recommended_addition",
+      "verdictLabel": "重磅补充",
+      "scores": {
+        "freshness": 5,
+        "engineeringDepth": 5,
+        "theoryRigor": 5,
+        "reproducibility": 4
+      },
+      "modules": [
+        "mod1",
+        "mod3",
+        "mod4",
+        "mod5"
+      ],
+      "summary": "Google DeepMind 团队公开的第一性原理大模型扩展圣经，将 Roofline（算力屋顶、HBM 带宽屋顶、互联通信屋顶）、多维并行通信体积公式以及 **Inference Roofline（Prefill/Decode 临界 Batch Size、KV Cache 带宽瓶颈、INT8/FP8/INT4 量化对屋顶拐点的移动）** 推导得清澈透明。虽然硬件案例包含 TPU v5e/v5p，但其数学框架与 GPU/NVLink 章节完全通用，与 `AI-Infra-Book` 互为绝佳对照。",
+      "keepParts": [
+        "Part 1–2（Rooflines & TPU/GPU 硬件对比）：计算/HBM/互联三大屋顶与算术强度推导",
+        "Part 3–5（Sharding & Parallelism）：DP/FSDP/TP/PP 通信原语（AllGather/ReduceScatter/AllReduce）精确字节与延迟建模",
+        "Part 7–8（Inference & Serving Rooflines，Mod 4 必读）：单请求与批处理 Decode 带宽墙、KV Cache 占用与量化收益公式、Prefill vs Decode 并行切分策略"
+      ],
+      "dropOrCautionParts": [
+        "TPU 特有 XLA GSPMD / ICI Torus 拓扑微调细节（如专注 NVIDIA GPU 生态可快速浏览思想，不必深抠 JAX/TPU API）"
+      ],
+      "bestForLabs": [
+        "复现书中的 Back-of-the-envelope Roofline 计算题（将 H100/RTX PRO 6000 96GB 与 Qwen3/DeepSeek 参数代入检验临界 Batch Size 与最优 TP 度）"
+      ]
+    },
+    {
+      "id": "hf-ultrascale-playbook",
+      "title": "The Ultra-Scale Playbook: Training LLMs on GPU Clusters（Hugging Face 2025）",
+      "urlOrPath": "https://huggingface.co/spaces/nanotron/ultrascale-playbook",
+      "origin": "newly_discovered",
+      "year": "2025",
+      "verdict": "recommended_addition",
+      "verdictLabel": "重磅补充",
+      "scores": {
+        "freshness": 5,
+        "engineeringDepth": 5,
+        "theoryRigor": 5,
+        "reproducibility": 4
+      },
+      "modules": [
+        "mod2",
+        "mod3",
+        "mod5"
+      ],
+      "summary": "Hugging Face Nanotron 团队发布的 2025 年现象级 GPU 集群分布式训练开源长书，以极为精良的交互图解与真实千卡实测数据，系统打通 **5D 并行（FSDP/ZeRO、TP、CP Ring Attention、PP 1F1B/Zero-Bubble/DualPipe、EP）**、Activation Checkpointing、NCCL 通信原语成本与算子融合。它填补了论文与闭源工业训练框架之间的巨大鸿沟，是 Mod 3 与 Mod 5 的核心必读。",
+      "keepParts": [
+        "5D 并行全景章节：FSDP（ZeRO-3）、机内 NVLink TP+SP、超长上下文 CP（Ring Attention）、跨机 PP（1F1B/Interleaved/Zero-Bubble）与 MoE EP 组合配置决策树",
+        "显存与计算优化章节：Activation Checkpointing 选择性重计算、算子融合与通信/计算重叠实测 Profile",
+        "NCCL 集合通信字节量推导与 GPU 显存合并访问/Tiling 底层速览"
+      ],
+      "dropOrCautionParts": [
+        "主要面向预训练（Pre-training）集群扩展，不包含在线推理服务（Mod 4）及 GRPO/RLVR 后训练流水线（需结合 verl 与 Mod 4 资料）",
+        "配属框架为 Nanotron，工程选型时建议与 PyTorch 原生 TorchTitan / Megatron-Core 对比学习"
+      ],
+      "bestForLabs": [
+        "使用书中提供的 5D 并行显存/通信估算方法，并参考 https://github.com/huggingface/nanotron 配置文件验证不同 TP/PP/FSDP 组合的 MFU 变化"
+      ]
+    },
+    {
+      "id": "gpu-mode-and-triton-puzzles",
+      "title": "GPU MODE Lectures + Triton-Puzzles-Lite + Modal GPU Glossary",
+      "urlOrPath": "https://github.com/gpu-mode/lectures",
+      "origin": "newly_discovered",
+      "year": "2025-2026",
+      "verdict": "recommended_addition",
+      "verdictLabel": "重磅补充",
+      "scores": {
+        "freshness": 5,
+        "engineeringDepth": 5,
+        "theoryRigor": 4,
+        "reproducibility": 5
+      },
+      "modules": [
+        "mod2"
+      ],
+      "summary": "全球最硬核的开源 GPU 编程与内核优化学习共同体（由 Mark Saroufim、Tri Dao、Horace He 及 NVIDIA/PyTorch 核心工程师主讲），覆盖 Hopper/Blackwell Tensor Core（TMA/WGMMA/tcgen05）、`torch.compile`/Inductor、CUTLASS/CuTe 与 CUDA Graph；搭配 `SiriusNEO/Triton-Puzzles-Lite`（支持 Mac CPU 解释器模式零显卡刷题！）与 `modal.com/gpu-glossary` 硬件词典，构成 Mod 2 最强工具箱。",
+      "keepParts": [
+        "GPU MODE Lectures 精选课：PyTorch Profiling & `torch.compile` 底层、Triton 进阶、CUTLASS/CuTe 布局代数、Hopper TMA/WGMMA 与 Blackwell Tensor Core 讲座",
+        "Triton-Puzzles-Lite（https://github.com/SiriusNEO/Triton-Puzzles-Lite）：12 道渐进式 Triton 算子闯关题（涵盖 1D/2D 分块、Masked Load、Softmax、MatMul、FlashAttention 雏形）",
+        "Modal GPU Glossary（https://modal.com/gpu-glossary）：SM/Warp/Register/SRAM/HBM/Tensor Core 架构术语权威速查"
+      ],
+      "dropOrCautionParts": [
+        "GPU MODE 社区讲座累计超 80 讲，切忌按顺序全看；应按需精选 PyTorch Compiler、Triton、CUTLASS/CuTe、FP8/FP4 与 FlashAttention 相关期次",
+        "Triton-Puzzles-Lite 的 CPU 解释器模式只验证逻辑正确性，真实带宽与 Occupancy 优化必须在 GPU 上结合 Nsight Compute 测量"
+      ],
+      "bestForLabs": [
+        "Mac 本地零 GPU 完成 https://github.com/SiriusNEO/Triton-Puzzles-Lite 全部 12 关（`TRITON_INTERPRET=1`）",
+        "Colab / 单卡 GPU 上复现 https://github.com/gpu-mode/lectures 中的 CUDA/Triton/torch.compile Notebook 并参与 GPU MODE Kernel Leaderboard"
+      ]
+    },
+    {
+      "id": "flash-attention-3-4",
+      "title": "Dao-AILab FlashAttention-3 & FlashAttention-4（Hopper / Blackwell 算子协同设计标杆）",
+      "urlOrPath": "https://github.com/Dao-AILab/flash-attention",
+      "origin": "newly_discovered",
+      "year": "2025-2026",
+      "verdict": "recommended_addition",
+      "verdictLabel": "重磅补充",
+      "scores": {
+        "freshness": 5,
+        "engineeringDepth": 5,
+        "theoryRigor": 5,
+        "reproducibility": 4
+      },
+      "modules": [
+        "mod2",
+        "mod4"
+      ],
+      "summary": "2025–2026 年理解现代 GPU 算子为什么不再只是「FlashAttention-2 分块」的必读标杆。FlashAttention-3 展示了 Hopper 上 TMA+WGMMA 异步流水、Warp Specialization 与 FP8 非相干量化；**FlashAttention-4（2026 年 3 月）** 进一步揭示 Blackwell B200 的「非对称硬件扩展」——当 Tensor Core 算力翻倍但 SFU 指数单元和 Shared Memory 带宽滞后时，如何用软件模拟 exp、2-CTA MMA/TMEM 及 Python CuTe-DSL 实现 1600+ TFLOPs/s。",
+      "keepParts": [
+        "FlashAttention-3 论文/博客与 `hopper/` 源码：TMA 异步加载、Ping-Pong Warp Specialization、FP8 Block Quantization + Incoherent Processing",
+        "FlashAttention-4 论文（2026-03）与 CuTe-DSL 实现：Blackwell 非对称硬件扩展分析、条件跳过 Online Softmax Rescaling、2-CTA MMA 共享操作数与 Python CuTe-DSL 编译提速机制",
+        "Tri Dao 个人博客 https://tridao.me/ 上的算法与硬件协同设计技术解读"
+      ],
+      "dropOrCautionParts": [
+        "底层 CUTLASS/PTX C++ 模板细节极深，初学者无需逐行背诵汇编，重点抓住「硬件瓶颈迁移 -> 算法与流水线协同改写」的核心设计模式",
+        "FA3/FA4 原生性能复现强依赖 H100/B200 硬件，Ampere/Ada 消费卡无法运行 WGMMA/tcgen05 指令"
+      ],
+      "bestForLabs": [
+        "在 H100/Blackwell 96GB GPU 上对比 PyTorch SDPA、FA2、FA3/FA4 及 CuTe-DSL 编译与吞吐延迟（结合 Nsight Compute 观察 SFU vs Tensor Core 占比）"
+      ]
+    },
+    {
+      "id": "nano-vllm-and-mini-sglang",
+      "title": "nano-vllm & mini-sglang（千行级现代推理引擎核心源码精读与二次开发双璧）",
+      "urlOrPath": "https://github.com/sgl-project/mini-sglang",
+      "origin": "newly_discovered",
+      "year": "2025-2026",
+      "verdict": "recommended_addition",
+      "verdictLabel": "重磅补充",
+      "scores": {
+        "freshness": 5,
+        "engineeringDepth": 5,
+        "theoryRigor": 4,
+        "reproducibility": 5
+      },
+      "modules": [
+        "mod4"
+      ],
+      "summary": "Mod 4 推理系统动手学习的「核武器」组合：生产级 vLLM/SGLang 代码库已膨胀至数十万行，而 `GeeeekExplorer/nano-vllm`（约 1,200 行 Python）与 SGLang 官方出品的 `sgl-project/mini-sglang`（约 5,000 行 Python）完整保留了 **PagedAttention、RadixAttention 前缀树缓存、Chunked Prefill、Overlap Scheduling、CUDA Graph 与 Tensor Parallelism**，单卡 GPU 即可跑出接近生产引擎的吞吐并逐行打断点改造。",
+      "keepParts": [
+        "`GeeeekExplorer/nano-vllm`（https://github.com/GeeeekExplorer/nano-vllm）：1200 行吃透 BlockManager、Prefix Cache、Scheduler、ModelRunner、CUDA Graph 与 TP",
+        "`sgl-project/mini-sglang`（https://github.com/sgl-project/mini-sglang）：官方 5000 行精炼版，重点研读 RadixCache 前缀复用树、Chunked Prefill、CPU-GPU Overlap Scheduler 与 OpenAI Server 异步流",
+        "与 `ai-infra-handbook` 第 16–17 篇对照，完成「手写 miniinfer -> 精读 nano-vllm -> 改造 mini-sglang」三步闭环"
+      ],
+      "dropOrCautionParts": [
+        "两者刻意省略了多机 PD 分离、复杂多模态路由、LoRA 动态卸载及生产级容错，学完核心机制后需进阶到完整 vLLM V1 / SGLang 源码",
+        "运行需依赖单张或双张 NVIDIA GPU（推荐 16GB+ VRAM 或 96GB 显卡跑 Qwen3-8B/32B）"
+      ],
+      "bestForLabs": [
+        "在单卡 GPU 上拉起 `nano-vllm` 与 `mini-sglang`，使用 Qwen3-8B 对比关闭/开启 Prefix Caching、Chunked Prefill 与 CUDA Graph 时的 TTFT/TPOT/吞吐曲线",
+        "二次开发小实验：为 `nano-vllm` 添加自定义请求优先级调度器或 KV Block 命中率实时指标导出"
+      ]
+    },
+    {
+      "id": "vllm-sglang-tech-blogs",
+      "title": "vLLM V1 & SGLang / LMSYS 官方架构技术博客与生产文档",
+      "urlOrPath": "https://blog.vllm.ai/2025/01/27/v1-alpha-release.html",
+      "origin": "newly_discovered",
+      "year": "2025-2026",
+      "verdict": "recommended_addition",
+      "verdictLabel": "重磅补充",
+      "scores": {
+        "freshness": 5,
+        "engineeringDepth": 5,
+        "theoryRigor": 4,
+        "reproducibility": 5
+      },
+      "modules": [
+        "mod4"
+      ],
+      "summary": "2025–2026 工业界两大事实标准推理引擎（vLLM 与 SGLang）的一手官方架构蓝图。重点覆盖 **vLLM V1 彻底重构**（零开销多进程调度循环、统一 Chunked Prefill + Prefix Caching、轻量 Sampler）、**SGLang RadixAttention、EAGLE-3 投机解码（~2.4x 加速）** 以及 **96×H100 与 GB200 NVL72 上的 PD 分离 + Large-Scale EP（DeepEP/DeepGEMM）部署 DeepSeek 实战**。",
+      "keepParts": [
+        "vLLM V1 架构博客（https://blog.vllm.ai/2025/01/27/v1-alpha-release.html）：为何彻底抛弃 V0、解耦 API Server 与 EngineCore、Zero-Overhead 调度与统一显存块管理",
+        "LMSYS SGLang 博客系列（https://lmsys.org/blog/）：RadixAttention 原文、EAGLE-3 投机解码实战、96 H100 与 GB200 NVL72 上的 DeepSeek PD Disaggregation + Large-Scale EP 深度拆解",
+        "vLLM (`github.com/vllm-project/vllm`) 与 SGLang (`github.com/sgl-project/sglang`) 官方压测脚本 (`vllm bench serve` / `sglang.bench_serving`)"
+      ],
+      "dropOrCautionParts": [
+        "旧版 vLLM V0（2023–2024 博客与过时源码解析文章中的旧 Scheduler/BlockSpaceManagerV1）已成历史包袱，学习源码时务必锁定 vLLM V1 路径",
+        "完整源码库体量极大，切忌盲目通读，应带着 Benchmark Profile 热点问题定向追查调度器与 Attention Backend"
+      ],
+      "bestForLabs": [
+        "在 96GB GPU 上分别部署 vLLM V1 与 SGLang 服务 Qwen3/DeepSeek 量化模型，使用 `bench_serving` 系统测试 Chunked Prefill、Prefix Caching、FP8 KV Cache 与 EAGLE-3 投机解码的 TTFT/ITL Pareto 前沿"
+      ]
+    },
+    {
+      "id": "flashinfer",
+      "title": "FlashInfer：现代 LLM 推理统一 GPU 内核库与生成器",
+      "urlOrPath": "https://github.com/flashinfer-ai/flashinfer",
+      "origin": "newly_discovered",
+      "year": "2025-2026",
+      "verdict": "recommended_addition",
+      "verdictLabel": "重磅补充",
+      "scores": {
+        "freshness": 5,
+        "engineeringDepth": 5,
+        "theoryRigor": 5,
+        "reproducibility": 5
+      },
+      "modules": [
+        "mod2",
+        "mod4"
+      ],
+      "summary": "2025–2026 年同时作为 vLLM 与 SGLang 核心底层加速引擎的推理算子库（文档 `https://flashinfer.ai/`）。它系统解决了推理场景异构/变长批处理的算子负载均衡难题，原生提供 Paged/Ragged KV Attention、共享前缀 **Cascade Attention**、Hopper SM90 & Blackwell SM100/SM120 专用 **MLA 解码核**、Fused MoE 以及 **FP8 / NVFP4 / MXFP4** 低精度算子。",
+      "keepParts": [
+        "FlashInfer 技术博客与文档（https://flashinfer.ai/）：Paged/Ragged KV 统一抽象、Cascade Attention 共享前缀分层归约、负载均衡 Plan-Run 两阶段调度",
+        "Hopper SM90 vs Blackwell SM100/SM120 内核差异：WGMMA 到 TMEM/`tcgen05`、CuTe-DSL 后端与 `flashinfer.mla` 稀疏/分页 MLA 核",
+        "FP8 KV Cache 与 Blackwell NVFP4/MXFP4 量化线性层/MoE 算子集成路径"
+      ],
+      "dropOrCautionParts": [
+        "生产级模板元编程与 JIT 代码生成层复杂度高，初次学习建议先通过 Python API 调用并对比性能，再选读特定 Attention/MLA 模板",
+        "FP4 (`NVFP4`/`MXFP4`) 内核强依赖 Blackwell 硬件，老架构 GPU 仅能运行 FP16/BF16/FP8 子集"
+      ],
+      "bestForLabs": [
+        "在单卡 GPU 上调用 FlashInfer Python API（`BatchPrefillWithPagedKVCacheWrapper` / `BatchDecodeWithPagedKVCacheWrapper`），实测共享前缀场景下 Cascade Attention 相对朴素 PagedAttention 的延迟下降"
+      ]
+    },
+    {
+      "id": "deepseek-open-infra",
+      "title": "DeepSeek Open-Source Week 基础设施全家桶（FlashMLA / DeepEP / DeepGEMM / DualPipe）",
+      "urlOrPath": "https://github.com/deepseek-ai/open-infra-index",
+      "origin": "newly_discovered",
+      "year": "2025-2026",
+      "verdict": "recommended_addition",
+      "verdictLabel": "重磅补充",
+      "scores": {
+        "freshness": 5,
+        "engineeringDepth": 5,
+        "theoryRigor": 5,
+        "reproducibility": 4
+      },
+      "modules": [
+        "mod2",
+        "mod3",
+        "mod4",
+        "mod5"
+      ],
+      "summary": "重塑 2025–2026 全球 AI Infra 工程标准的开源基础设施总索引，公开了支撑 DeepSeek-V3/R1 训练与在线服务的真实生产级组件与系统架构剖析：`FlashMLA`（分页 MLA 解码核）、`DeepEP`（机内 NVLink + 机间 RDMA 原生 FP8 低延迟 EP All-to-All 通信库）、`DeepGEMM`（极简干净的 JIT FP8 Dense/MoE GEMM 库）与 `DualPipe`（双向零气泡流水线重叠），代码精炼且极具学习价值。",
+      "keepParts": [
+        "`open-infra-index` 与 DeepSeek-V3/R1 在线推理系统架构报告：大规模跨节点 EP、Prefill/Decode 分离微批次重叠（Two-Microbatch Overlap）与 KV 缓存命中经济账",
+        "`DeepGEMM`（`deepseek-ai/DeepGEMM`）：仅数千行干净代码实现 Hopper/Blackwell 细粒度缩放 FP8 GEMM 与 MoE Grouped GEMM，极适合精读",
+        "`FlashMLA`（`deepseek-ai/FlashMLA`）与 `DeepEP`（`deepseek-ai/DeepEP`）：MLA 压缩潜向量解码与 MoE 专家并行高吞吐/低延迟双模式通信实现",
+        "`DualPipe`（`deepseek-ai/DualPipe`）：训练期计算与跨机 All-to-All 通信完全重叠的双向流水调度"
+      ],
+      "dropOrCautionParts": [
+        "`DeepEP` 低延迟 RDMA 核与 `FlashMLA` 高度依赖 Hopper/Blackwell 及 InfiniBand/RoCE 集群，单机或消费卡环境以源码精读+通信量/重叠图分析为主",
+        "`3FS` 分布式文件系统偏集群存储底座，可按需了解其在 KV 缓存外置卸载中的角色，不必深挖存储内核"
+      ],
+      "bestForLabs": [
+        "源码精读 `DeepGEMM` 细粒度 FP8 块缩放矩阵乘实现，在 Hopper/Blackwell GPU 上跑通其自带 Micro-benchmark",
+        "运行 `DualPipe` 仓库自带的调度模拟器/测试脚本，可视化对比 1F1B 与 DualPipe 的气泡率与显存开销"
+      ]
+    },
+    {
+      "id": "verl-and-torchtitan",
+      "title": "verl（HybridFlow RL Infra）& PyTorch TorchTitan（现代 FSDP2+Float8 训练与后训练双基准）",
+      "urlOrPath": "https://github.com/verl-project/verl",
+      "origin": "newly_discovered",
+      "year": "2025-2026",
+      "verdict": "recommended_addition",
+      "verdictLabel": "重磅补充",
+      "scores": {
+        "freshness": 5,
+        "engineeringDepth": 5,
+        "theoryRigor": 4,
+        "reproducibility": 5
+      },
+      "modules": [
+        "mod3",
+        "mod5"
+      ],
+      "summary": "彻底补齐传统 DL 资料在「2025–2026 现代训练与后训练 RL Infra」上最大断层的两大官方标杆仓库。`verl`（原 `volcengine/verl`，现由 `verl-project/verl` 维护，结合 `OpenRLHF` 对比）是当前 GRPO/RLVR/多轮 Agent RL 事实标准，采用 HybridFlow 控制流与 3D-HybridEngine 打通 **FSDP2/Megatron 训练 + vLLM/SGLang 推理 Rollout 极速权重同步**；`pytorch/torchtitan` 则是 PyTorch 官方 4D 并行标杆，示范 **FSDP2 + TP + CP + `torchao` Float8 + `torch.compile`** 原生最佳实践。",
+      "keepParts": [
+        "`verl-project/verl`：HybridFlow 单控多执行架构、GRPO/PPO 流水线配置、FSDP2/Megatron 后端与 vLLM/SGLang Rollout 引擎共置（Colocation）及权重同步机制",
+        "`pytorch/torchtitan`（https://github.com/pytorch/torchtitan）：PyTorch 原生 FSDP2（DTensor per-parameter sharding）、Float8 All-Gather + `torch.compile` 组合配置（`.toml` 配方）与 1D–4D 并行演进",
+        "`OpenRLHF/OpenRLHF`（https://github.com/OpenRLHF/OpenRLHF）：作为对比参考，理解 Ray Placement Group + DeepSpeed ZeRO-3 + vLLM Hybrid Engine 的异同"
+      ],
+      "dropOrCautionParts": [
+        "警惕大量 2023–2024 遗留的纯 FSDP1 / 朴素 DeepSpeed+PPO Critic 模型教程——2026 年主流已全面转向 FSDP2 + GRPO（无 Critic）+ 异步/混合推理引擎 Rollout",
+        "运行全量 7B–32B GRPO 需要较大显存，入门实验务必先用 Qwen2.5/Qwen3-0.5B–1.5B 小模型跑通完整训练-同步-生成闭环与指标监控"
+      ],
+      "bestForLabs": [
+        "在单卡 96GB（或 Colab A100）上用 `verl` 跑通 Qwen3/Qwen2.5-0.5B–1.5B + vLLM Rollout 的数学 GRPO 闭环，实测 Rollout vs Train 耗时占比与权重同步切换显存峰值",
+        "在 2–4 卡 GPU 上运行 `pytorch/torchtitan` 的 Llama 3 配方，对比开启/关闭 FSDP2 + `torch.compile` + Float8 时的 tokens/s 与显存占用"
+      ]
+    }
+  ],
+  "topicRecommendations": [
+    {
+      "moduleId": "mod1",
+      "moduleTitle": "现代 LLM 架构与量化估算（RoPE / GQA / MLA / MoE / Roofline）",
+      "primarySources": [
+        "ai-infra-book",
+        "jax-scaling-book",
+        "ai-infra-handbook",
+        "stanford-cs336",
+        "llm-internals"
+      ],
+      "topLabs": [
+        {
+          "name": "Stanford CS336 Assignment 1：从零实现现代 Transformer（BPE/RoPE/SwiGLU/RMSNorm）",
+          "url": "https://github.com/stanford-cs336/assignment1-basics",
+          "tier": "mac",
+          "note": "纯本地 Mac CPU/MPS 即可跑通完整 pytest 单元测试，把现代 LLM 张量形状与显存账彻底手写一遍"
+        },
+        {
+          "name": "AI-Infra-Book 配套量化估算与模型/芯片参数账本脚本",
+          "url": "https://github.com/bojieli/ai-infra-book",
+          "tier": "mac",
+          "note": "对比 Qwen3-8B (GQA)、Qwen3-235B-A22B (MoE) 与 DeepSeek-V3 (MLA) 的 FLOPs、KV 字节与 Roofline 拐点"
+        },
+        {
+          "name": "Hugging-Infra Part 02 PyTorch 架构与 KV/MoE 机制验证 Notebook",
+          "url": "https://github.com/datawhalechina/hugging-infra",
+          "tier": "colab",
+          "note": "在单卡 GPU 上实测标准 MHA vs GQA vs MLA 的显存与吞吐曲线，验证理论 Roofline 预测误差"
+        }
+      ],
+      "outdatedTraps": [
+        "仍停留在 2017 原始 Transformer 认知（Post-LN、绝对位置编码、ReLU FFN、全量 MHA），忽略 2025–2026 标配 Pre-RMSNorm + RoPE + SwiGLU + GQA/MLA + 细粒度 MoE",
+        "只算参数量（Parameters）或 FLOPs 而忽略 KV Cache 字节量与 HBM 访存带宽，误以为「显存装得下权重就能高并发部署」",
+        "把 2N 推理 / 6N 训练的粗略公式机械套用到长上下文 Attention（O(L^2)）和 MoE（总参数决定显存容量、激活参数决定单步算力）上",
+        "花费大量时间读传统 NLP 应用层书籍（如 BERT NER、BERTopic、LangChain/RAG），误将其当作 AI Infra 架构基础"
+      ]
+    },
+    {
+      "moduleId": "mod2",
+      "moduleTitle": "GPU 微架构与算子编译执行（Tensor Core / HBM-SRAM / FA2-3-4 / Triton / torch.compile / CUDA Graph）",
+      "primarySources": [
+        "aispe",
+        "hugging-infra",
+        "ai-infra-book",
+        "gpu-mode-and-triton-puzzles",
+        "flash-attention-3-4",
+        "flashinfer"
+      ],
+      "topLabs": [
+        {
+          "name": "Triton-Puzzles-Lite 12 道算子闯关（CPU 解释器模式零显卡入门）",
+          "url": "https://github.com/SiriusNEO/Triton-Puzzles-Lite",
+          "tier": "mac",
+          "note": "在 Mac 上通过 `TRITON_INTERPRET=1` 掌握分块、掩码加载、归约与在线 Softmax 编程范式"
+        },
+        {
+          "name": "Hugging-Infra Part 03 Triton 算子专题（Fused SwiGLU / PagedAttention / 量化 / 编译产物）",
+          "url": "https://github.com/datawhalechina/hugging-infra",
+          "tier": "colab",
+          "note": "在 Colab T4/L4/A100 上完成端到端 Triton 算子开发，并与 PyTorch Eager / `torch.compile` 做真实带宽实测"
+        },
+        {
+          "name": "Stanford CS336 Assignment 2：Triton FlashAttention-2 前反向与 Nsight Profiling",
+          "url": "https://github.com/stanford-cs336",
+          "tier": "colab",
+          "note": "从零用 Triton 写出支持前反向传播的 FlashAttention-2 并通过严格数值与性能基准测试"
+        },
+        {
+          "name": "AISPE Ch 6–14 Benchmark Harness + DeepGEMM / FlashAttention-3/4 微基准",
+          "url": "https://github.com/cfregly/ai-performance-engineering",
+          "tier": "gpu96",
+          "note": "在 Hopper/Blackwell 96GB 显卡上运行 `aisp bench` 对比 Warp Specialization、CUDA Graph、FP8 DeepGEMM 与 FA3/FA4 性能"
+        }
+      ],
+      "outdatedTraps": [
+        "以为优化 GPU 只需盲目追求高 Occupancy 或手写老旧 Volta/Ampere 风格 CUDA C++，忽视 2025–2026 的 `torch.compile`/Inductor、Triton、CuTe-DSL 与 Warp Specialization 异步流水",
+        "只懂 FlashAttention-2 的 HBM-SRAM 分块减少访存，不了解 Hopper TMA/WGMMA（FA3）以及 Blackwell Tensor Core 与 SFU 指数单元的非对称瓶颈（FA4）",
+        "忽略 CPU 端 Kernel Launch 瓶颈：在小 Batch Decode 阶段只优化单个算子却不启用 CUDA Graph，导致 GPU 大量时间空转等待 Host 提交",
+        "不做 Profiling（Nsight Systems / Nsight Compute / PyTorch Profiler）就凭直觉手写自定义算子，往往不如融合后的 `torch.compile` 快"
+      ]
+    },
+    {
+      "moduleId": "mod3",
+      "moduleTitle": "分布式并行与高速互联网络（NVLink / Superpod / RDMA / Collective Comm / FSDP2 / 5D 并行）",
+      "primarySources": [
+        "ai-infra-book",
+        "hf-ultrascale-playbook",
+        "jax-scaling-book",
+        "aispe",
+        "deepseek-open-infra",
+        "ai-infra-guide"
+      ],
+      "topLabs": [
+        {
+          "name": "DualPipe 调度与 5D 并行通信成本量化模拟",
+          "url": "https://github.com/deepseek-ai/DualPipe",
+          "tier": "mac",
+          "note": "在本地 Mac 上运行 DualPipe 调度模拟与 `bojieli/ai-infra-book` 第 6–7 章并行通信计算器，掌握割集带宽与气泡公式"
+        },
+        {
+          "name": "Stanford CS336 Assignment 2：手写 DDP 通信重叠与 Optimizer State Sharding",
+          "url": "https://github.com/stanford-cs336",
+          "tier": "colab",
+          "note": "用 PyTorch `torch.distributed`（Gloo/NCCL）手写梯度分桶 Async AllReduce 与 ZeRO-1 分片，理解底层通信触发时机"
+        },
+        {
+          "name": "PyTorch TorchTitan 2D/3D/4D 并行配方实测（FSDP2 + TP + CP）",
+          "url": "https://github.com/pytorch/torchtitan",
+          "tier": "gpu96",
+          "note": "在多卡环境实测 FSDP2（per-parameter DTensor）、TP+SP、CP Ring Attention 与 Float8 All-Gather 的吞吐与显存曲线"
+        }
+      ],
+      "outdatedTraps": [
+        "把分布式等同于过时的 `DataParallel` 或仅停留在 2021 年的 DDP/ZeRO-1 概念，不熟悉 2025–2026 的 FSDP2（DTensor）、长上下文 CP（Ring Attention）与 MoE 专家并行 EP（All-to-All）",
+        "忽视物理互联拓扑的 10× 带宽断层：将高通信频率的 TP 跨节点部署在以太网/低速 PCIe 上，而非锁定在机内 NVLink/超节点域内",
+        "只算集合通信总字节数而不算「能否与计算重叠（Overlap）」，误以为通信总量小就一定更快（忽视首尾暴露通信与分桶流水）",
+        "在 MoE 模型上简单套用稠密模型并行策略，忽略专家路由负载不均（Hot Expert Straggler）与 DeepEP 双模式 NVLink+RDMA 转发优化"
+      ]
+    },
+    {
+      "moduleId": "mod4",
+      "moduleTitle": "现代推理系统与极致优化【核心重中之重】（Continuous Batching / Paged & Radix Attention / Chunked Prefill / FP8-FP4 / Speculative Decoding / PD 分离 / MoE Serving）",
+      "primarySources": [
+        "ai-infra-book",
+        "ai-infra-handbook",
+        "nano-vllm-and-mini-sglang",
+        "vllm-sglang-tech-blogs",
+        "aispe",
+        "flashinfer",
+        "deepseek-open-infra",
+        "jax-scaling-book"
+      ],
+      "topLabs": [
+        {
+          "name": "AI-Infra-Handbook 手写迷你推理引擎 `miniinfer` & PD 分离交互模拟器",
+          "url": "https://github.com/sunxiaohui2025/AI-Infra-Handbook",
+          "tier": "mac",
+          "note": "可在 Mac 本地逐讲手写权重加载、KV Cache、Continuous Batching、Paged KV、Prefix Cache 与投机解码原型并跑通小模型"
+        },
+        {
+          "name": "nano-vllm（1200 行）与 mini-sglang（5000 行）单卡源码精读与二次开发",
+          "url": "https://github.com/sgl-project/mini-sglang",
+          "tier": "colab",
+          "note": "在单张 GPU 上逐行断点调试 RadixAttention 前缀树、Chunked Prefill、Overlap Scheduling 与 CUDA Graph，复现接近生产引擎的吞吐"
+        },
+        {
+          "name": "FlashInfer Cascade Attention / MLA / PagedKV 内核微基准",
+          "url": "https://github.com/flashinfer-ai/flashinfer",
+          "tier": "colab",
+          "note": "实测共享长 System Prompt 场景下 Cascade Attention 与 FP8 KV Cache 对 Decode 带宽瓶颈的缓解幅度"
+        },
+        {
+          "name": "vLLM V1 vs SGLang 96GB GPU 全栈压测（Qwen3 / DeepSeek 量化 + EAGLE-3 + Chunked Prefill）",
+          "url": "https://github.com/vllm-project/vllm",
+          "tier": "gpu96",
+          "note": "在 96GB Blackwell/H100 级大显存单卡或多卡上构建真实负载（短对话/长上下文/多轮 Agent），绘制 TTFT vs TPOT/Goodput Pareto 曲线并测试 FP8/NVFP4、Prefix Cache 与 EAGLE-3 投机解码"
+        }
+      ],
+      "outdatedTraps": [
+        "仍用 Hugging Face `transformers.generate()` 静态批处理（Static Batching）评测推理性能，把 Pad 浪费和串行等待当成真实服务上限",
+        "只停留在 2023 年最初版 PagedAttention/vLLM V0 概念，不了解 2025–2026 必考的 vLLM V1 零开销调度、RadixAttention 自动前缀缓存、Chunked Prefill 消解 Prefill-Decode 抢占，以及多节点 PD 分离（Prefill-Decode Disaggregation）",
+        "脱离 SLA（TTFT / TPOT / P99 尾延迟）只看离线总吞吐（tokens/s），或反过来只看单请求延迟而忽视批处理下的 Goodput 与每百万 Token 成本",
+        "盲目把所有量化当成 W4A16/INT8 一锅炖，不区分显存带宽受限（Decode 需压权重/KV 字节，如 AWQ/FP8/NVFP4）与算力受限（Prefill 需原生 Tensor Core FP8/FP4 GEMM）的本质差异",
+        "忽视投机解码的现代形态（EAGLE-3 特征融合轻量 Draft Head 与 DeepSeek 原生 MTP）以及高并发大 Batch 下投机解码可能反而因算力耗尽而降速的反转条件"
+      ]
+    },
+    {
+      "moduleId": "mod5",
+      "moduleTitle": "现代训练系统与后训练 / RL Infra（Mixed Precision / Checkpointing / Overlap / Fault Tolerance / LoRA-QLoRA / GRPO / verl）",
+      "primarySources": [
+        "ai-infra-book",
+        "verl-and-torchtitan",
+        "hf-ultrascale-playbook",
+        "stanford-cs336",
+        "aispe",
+        "hugging-infra"
+      ],
+      "topLabs": [
+        {
+          "name": "AI-Infra-Book 第 10 章训练预算、故障恢复与 RL 异步过期率计算实验",
+          "url": "https://github.com/bojieli/ai-infra-book",
+          "tier": "mac",
+          "note": "用 Python 复算 32/48 卡训练期限模型、最优 Checkpoint 保存周期公式、共享显存切换峰值排序及异步 RL 吞吐增益条件"
+        },
+        {
+          "name": "Stanford CS336 Assignment 5：SFT 推理轨迹 + 数学可验证奖励 GRPO 实战",
+          "url": "https://github.com/stanford-cs336",
+          "tier": "colab",
+          "note": "在单卡 GPU 上手写完整的 GRPO 优势归一化、Token Loss Mask 与推理验证闭环，理解 RLVR 底层数据流"
+        },
+        {
+          "name": "verl（FSDP2 + vLLM/SGLang Rollout）端到端 GRPO 后训练与 Profiling",
+          "url": "https://github.com/verl-project/verl",
+          "tier": "gpu96",
+          "note": "在 96GB 大显存 GPU 上运行 Qwen3/Qwen2.5 小模型 GRPO，实测 Rollout 占比（常达 70–80%）、共置显存切换峰值、权重同步耗时与训推 logprob 一致性"
+        },
+        {
+          "name": "PyTorch TorchTitan Float8 + FSDP2 + torch.compile 预训练基准",
+          "url": "https://github.com/pytorch/torchtitan",
+          "tier": "gpu96",
+          "note": "运行标准 Llama 3 `.toml` 配方，测量 Selective Activation Checkpointing、Float8 训练与异步 Checkpoint 的 MFU 收益"
+        }
+      ],
+      "outdatedTraps": [
+        "用 2022–2023 年的「传统 RLHF = 4 模型同驻（Actor + Critic + Reward + Ref）+ 慢速自回归生成」理解后训练，不了解 2025–2026 的 **GRPO/RLVR（去 Critic、规则/沙箱验证）+ vLLM/SGLang 异构推理 Rollout + 3D-HybridEngine 快速权重同步**",
+        "把 RL 后训练当成纯训练问题优化，忽视 Rollout 生成常占总时间 70–80%，且真正限制系统的往往是「训推不一致（logprob 漂移 / MoE 离散路由漂移）」、长尾轨迹 Straggler 与异步策略过期率",
+        "仍依赖 PyTorch 老旧 FSDP1 或仅用 FP16+LossScaler，忽略 BF16/FP8 细粒度块缩放混合精度、FSDP2（DTensor）+ `torch.compile` 组合及异步非阻塞 Checkpoint 容错",
+        "误以为「分片数翻倍，显存峰值减半」或「Batch Size 无限放大就能线性加速」，忽视执行期激活/临时缓冲峰值与 Critical Batch Size（梯度噪声尺度）上限"
+      ]
+    }
+  ]
+}
