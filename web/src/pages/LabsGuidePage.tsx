@@ -123,7 +123,7 @@ const LOCAL_PY_REGRESSION_LABS: IndexedPyLab[] = [
   // Mod 4 (19 pytest)
   {
     moduleId: 'mod4',
-    moduleLabel: 'Mod 4 · 推理极致优化 [专项] (test_mod4.py: 19 passed)',
+    moduleLabel: 'Mod 4 · 推理优化 [重点] (test_mod4.py: 19 passed)',
     tier: 'mac',
     title: 'Lab 4.1 · Continuous Batching 与 Chunked Prefill 调度引擎对比',
     filePath: 'labs/04_inference_opt/lab4_1_continuous_batching_chunked_prefill.py',
@@ -133,7 +133,7 @@ const LOCAL_PY_REGRESSION_LABS: IndexedPyLab[] = [
   },
   {
     moduleId: 'mod4',
-    moduleLabel: 'Mod 4 · 推理极致优化 [专项] (test_mod4.py: 19 passed)',
+    moduleLabel: 'Mod 4 · 推理优化 [重点] (test_mod4.py: 19 passed)',
     tier: 'mac',
     title: 'Lab 4.2 · PagedAttention 真实算子 + SGLang RadixAttention 前缀树',
     filePath: 'labs/04_inference_opt/lab4_2_paged_attention_radix_cache.py',
@@ -143,7 +143,7 @@ const LOCAL_PY_REGRESSION_LABS: IndexedPyLab[] = [
   },
   {
     moduleId: 'mod4',
-    moduleLabel: 'Mod 4 · 推理极致优化 [专项] (test_mod4.py: 19 passed)',
+    moduleLabel: 'Mod 4 · 推理优化 [重点] (test_mod4.py: 19 passed)',
     tier: 'mac',
     title: 'Lab 4.3 · SmoothQuant / W4A16 AWQ / DeepSeek 块级 FP8 量化实现',
     filePath: 'labs/04_inference_opt/lab4_3_quantization_fp8_w4a16_awq.py',
@@ -153,7 +153,7 @@ const LOCAL_PY_REGRESSION_LABS: IndexedPyLab[] = [
   },
   {
     moduleId: 'mod4',
-    moduleLabel: 'Mod 4 · 推理极致优化 [专项] (test_mod4.py: 19 passed)',
+    moduleLabel: 'Mod 4 · 推理优化 [重点] (test_mod4.py: 19 passed)',
     tier: 'mac',
     title: 'Lab 4.4 · 严格无损 Speculative Decoding 与卡方检验',
     filePath: 'labs/04_inference_opt/lab4_4_speculative_decoding_mtp.py',
@@ -163,7 +163,7 @@ const LOCAL_PY_REGRESSION_LABS: IndexedPyLab[] = [
   },
   {
     moduleId: 'mod4',
-    moduleLabel: 'Mod 4 · 推理极致优化 [专项] (test_mod4.py: 19 passed)',
+    moduleLabel: 'Mod 4 · 推理优化 [重点] (test_mod4.py: 19 passed)',
     tier: 'mac',
     title: 'Lab 4.5 · PD 分离配比模型 & MoE EPLB 冗余专家均衡',
     filePath: 'labs/04_inference_opt/lab4_5_pd_disagg_and_moe_serving.py',
@@ -173,7 +173,7 @@ const LOCAL_PY_REGRESSION_LABS: IndexedPyLab[] = [
   },
   {
     moduleId: 'mod4',
-    moduleLabel: 'Mod 4 · 推理极致优化 [专项] (test_mod4.py: 19 passed)',
+    moduleLabel: 'Mod 4 · 推理优化 [重点] (test_mod4.py: 19 passed)',
     tier: 'colab',
     title: 'Colab CLI · 7B 量化、KV Cache 与 torch.compile 快速脚本',
     filePath: 'labs/04_inference_opt/colab_inference_quickstart.py',
@@ -183,7 +183,7 @@ const LOCAL_PY_REGRESSION_LABS: IndexedPyLab[] = [
   },
   {
     moduleId: 'mod4',
-    moduleLabel: 'Mod 4 · 推理极致优化 [专项] (test_mod4.py: 19 passed)',
+    moduleLabel: 'Mod 4 · 推理优化 [重点] (test_mod4.py: 19 passed)',
     tier: 'gpu96',
     title: 'RTX PRO 6000 CLI · vLLM V1 & SGLang 96GB 流式压测工具',
     filePath: 'labs/04_inference_opt/rtx_pro_6000_vllm_sglang_bench.py',
@@ -302,16 +302,12 @@ export function LabsGuidePage({
               Colab Ultra 优先 · 16 份说明型 Notebook 实验体系
             </h1>
             <p className="mt-2.5 text-sm sm:text-[15px] leading-[1.8] text-ink-muted dark:text-slate-300">
-              所有核心实验已全面升级为{' '}
-              <strong className="font-semibold text-ink dark:text-slate-100">
-                100% 独立单文件、预执行带图、零 TODO 完整答案
-              </strong>{' '}
-              的说明型 Jupyter Notebook（<code className="font-mono text-xs">.ipynb</code>）：每份均内置{' '}
-              <code className="font-mono text-xs"># ★ 重点 [1/N]</code> 逐段高亮剖析、实测对比理论 Roofline 的{' '}
-              <code className="font-mono text-xs">matplotlib</code> 组图、Colab{' '}
-              <code className="font-mono text-xs">#@param</code> 零代码 Break-It 消融开关与自动化{' '}
-              <code className="font-mono text-xs">assert</code> 自检；同时完整保留本地 60 项{' '}
-              <code className="font-mono text-xs">pytest</code> 快速回归底座！
+              16 份可独立运行的说明型 Jupyter Notebook（<code className="font-mono text-xs">.ipynb</code>）均已预执行并附带完整参考实现（零 TODO）：每份包含{' '}
+              <code className="font-mono text-xs"># ★ 重点 [1/N]</code> 代码注释、实测对比理论 Roofline 的{' '}
+              <code className="font-mono text-xs">matplotlib</code> 图表、Colab{' '}
+              <code className="font-mono text-xs">#@param</code> 消融开关与{' '}
+              <code className="font-mono text-xs">assert</code> 自检；本地同步保留 60 项{' '}
+              <code className="font-mono text-xs">pytest</code> 回归测试。
             </p>
           </div>
           <a
@@ -490,7 +486,7 @@ export function LabsGuidePage({
               ['mod1', 'Mod 1 · 架构与估算 (2 NB)'],
               ['mod2', 'Mod 2 · GPU 与算子 (2 NB)'],
               ['mod3', 'Mod 3 · 分布式并行 (3 NB)'],
-              ['mod4', 'Mod 4 · 推理优化 [核心专项 · 7 NB]'],
+              ['mod4', 'Mod 4 · 推理优化 [重点 · 7 NB]'],
               ['mod5', 'Mod 5 · 训练与 GRPO (2 NB)'],
             ] as const
           ).map(([id, label]) => (

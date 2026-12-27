@@ -85,22 +85,22 @@ export function HomePage({ progress, onNavigate }: HomePageProps) {
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200/80 dark:border-cyan-800/70 bg-white/90 dark:bg-night-elevated/90 px-3 py-1 text-xs font-medium text-indigo-700 dark:text-cyan-300 shadow-xs">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>2025–2026 现代大模型基础设施交互指南 · 推理优化核心专项</span>
+              <span>2025–2026 现代大模型基础设施交互手册 · 推理优化重点模块</span>
             </div>
 
             <h1 className="mt-5 font-serif text-3xl sm:text-4xl md:text-[2.75rem] font-bold tracking-tight leading-[1.18] text-ink dark:text-white">
-              从过时 DL 直觉跃迁至
-              <span className="text-indigo-700 dark:text-cyan-400"> 第一性原理 AI Infra</span>
+              从传统 DL 直觉过渡到
+              <span className="text-indigo-700 dark:text-cyan-400"> 定量化的现代 AI Infra</span>
             </h1>
 
             <p className="mt-4 text-[15px] sm:text-base leading-[1.8] text-ink-muted dark:text-slate-300">
-              为 CS 本硕工程师打造的 Distill.pub 风格交互学习平台：用 Roofline 算术强度与显存带宽模型穿透大模型底层，配套{' '}
+              面向 CS 本硕工程师的交互式系统学习工作台：用 Roofline 算术强度与显存带宽算清大模型瓶颈，配套{' '}
               <strong className="font-semibold text-ink dark:text-slate-100">
                 10 个浏览器实时硬件模拟器
               </strong>
-              、严格甄别的{' '}
+              、按「难易度 × 质量」分层的{' '}
               <strong className="font-semibold text-ink dark:text-slate-100">
-                中英文一手资料矩阵
+                原资料页码与单集视频直达
               </strong>
               ，以及{' '}
               <strong className="font-semibold text-ink dark:text-slate-100">
@@ -127,7 +127,7 @@ export function HomePage({ progress, onNavigate }: HomePageProps) {
                 className="inline-flex items-center gap-2 rounded-xl border border-amber-400/80 dark:border-amber-500/60 bg-amber-50/90 dark:bg-amber-950/40 hover:bg-amber-100/80 dark:hover:bg-amber-950/70 px-4 py-2.5 text-sm font-semibold text-amber-900 dark:text-amber-200 transition-colors"
               >
                 <Zap className="w-4 h-4 text-amber-600 dark:text-amber-400" />
-                <span>直奔 Mod 4 推理极致优化</span>
+                <span>直奔 Mod 4 推理优化</span>
               </button>
 
               <button
@@ -198,16 +198,16 @@ export function HomePage({ progress, onNavigate }: HomePageProps) {
 
             <div className="rounded-xl border border-paper-border dark:border-night-border bg-white/90 dark:bg-night-elevated/90 px-4 py-3.5">
               <div className="text-[11px] font-medium text-ink-faint dark:text-slate-400">
-                权威资料严格甄别 (Mod 6)
+                资料分级与页码直达 (Mod 6)
               </div>
               <div className="mt-1 flex items-baseline gap-2">
                 <span className="font-mono text-xl font-bold text-ink dark:text-white tabular-nums">
                   {userSourceCount} + {newSourceCount}
                 </span>
-                <span className="text-xs text-ink-muted dark:text-slate-400">份源深度审计</span>
+                <span className="text-xs text-ink-muted dark:text-slate-400">份源分级筛选</span>
               </div>
               <div className="mt-1.5 text-[11px] text-ink-muted dark:text-slate-400">
-                剔除过时/应用层噪声，直连一线源码
+                按 L1–L4 排序，过滤过时资料，直达本地 PDF 页码
               </div>
             </div>
           </div>
@@ -260,7 +260,7 @@ export function HomePage({ progress, onNavigate }: HomePageProps) {
                     <div className="flex flex-wrap items-center justify-between gap-2 bg-gradient-to-r from-amber-500/15 via-indigo-500/10 to-transparent dark:from-amber-500/20 dark:via-cyan-500/10 border-b border-amber-300/60 dark:border-amber-700/40 px-5 py-2 text-xs font-semibold text-amber-900 dark:text-amber-200">
                       <span className="inline-flex items-center gap-1.5">
                         <Zap className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-                        重点深耕方向 · Inference Optimization Focus Track（配备 5 大专属推理模拟器 + RTX PRO 6000 96GB vLLM/SGLang 实战）
+                        重点模块 · 推理性能工程（7 课 + 5 个推理模拟器 + 7 份 Colab / RTX PRO 6000 Notebook）
                       </span>
                       <span className="font-mono text-[11px] opacity-80">
                         TTFT · TPOT · Goodput · FP8/FP4 · PD 分离
@@ -385,17 +385,17 @@ export function HomePage({ progress, onNavigate }: HomePageProps) {
                 <span>MODULE 06 · SOURCE AUDIT MATRIX</span>
               </div>
               <h3 className="mt-3 font-serif text-xl sm:text-2xl font-bold text-ink dark:text-white">
-                去伪存真：8 份原始资料审计 + 2025–2026 权威前沿补充
+                按「难易度 × 质量」筛好书：8 份原资料精读与 2025–2026 补充
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-muted dark:text-slate-300">
-                不再盲目通读过时教材或误入 NLP 应用层支线！我们从时效性、工程深度、理论严谨性与可复现性四个维度打分，精确标注每本书「该读哪几章、该跳过什么过时陷阱」，并补全 Stanford CS336、HF Ultra-Scale Playbook、JAX Scaling Book、vLLM V1/SGLang 与 DeepSeek Open Infra 等最新标杆资料。
+                不用通读过时教材，也不必对着 40 页原论文硬啃。我们从时效性、工程深度、理论严谨性与可复现性四维打分，按 L1 入门 → L2 教材/PDF 页码 → L3 单集视频与源码排序，并将重复或偏应用层的资料独立归档。
               </p>
             </div>
 
             <div className="mt-5 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-paper-border dark:border-night-border">
               <div className="flex items-center gap-4 text-xs font-mono text-ink-muted dark:text-slate-400 tabular-nums">
                 <span>原始审计：{userSourceCount} 份</span>
-                <span>重磅新增：{newSourceCount} 份</span>
+                <span>2025–2026 补充：{newSourceCount} 份</span>
               </div>
               <button
                 type="button"

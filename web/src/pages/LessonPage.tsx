@@ -122,7 +122,7 @@ export function LessonPage({
       items.push({ id: 'stage-quiz', label: '5. 核心概念自测', level: 1 });
     }
     if (lesson.sourceAnchors.length > 0) {
-      items.push({ id: 'stage-sources', label: '权威参考与溯源', level: 1 });
+      items.push({ id: 'stage-sources', label: '由浅入深 · 原资料直达', level: 1 });
     }
     return items;
   }, [lesson]);
@@ -590,22 +590,28 @@ export function LessonPage({
               </section>
             )}
 
-            {/* Source Anchors / Provenance */}
+            {/* Source Anchors / Progressive Deep-Link Reading Path */}
             {lesson.sourceAnchors.length > 0 && (
               <section id="stage-sources" className="mt-14 scroll-mt-20">
-                <div className="mb-4 flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <Scale className="w-4 h-4 text-violet-600 dark:text-violet-400" />
-                    <h2 className="font-serif text-lg sm:text-xl font-bold text-ink dark:text-white">
-                      精读溯源与延伸阅读锚点
+                <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+                  <div>
+                    <div className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-violet-700 dark:text-violet-400">
+                      <Scale className="w-3.5 h-3.5" />
+                      <span>Progressive Deep-Link Reading Path</span>
+                    </div>
+                    <h2 className="mt-1 font-serif text-xl sm:text-2xl font-bold text-ink dark:text-white">
+                      由浅入深 · 精选原资料直达
                     </h2>
+                    <p className="mt-1 text-xs text-ink-muted dark:text-slate-400">
+                      按 L1 入门直觉 → L2 教材/本地 PDF 对应页码 → L3 单集视频与源码 排列；同阶按质量与你的原资料优先，L4 原始论文默认折叠按需展开。
+                    </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => onNavigate({ page: 'audit' })}
-                    className="text-xs font-medium text-indigo-700 dark:text-cyan-400 hover:underline"
+                    className="text-xs font-medium text-indigo-700 dark:text-cyan-400 hover:underline shrink-0"
                   >
-                    进入资料甄别矩阵 →
+                    查看全部资料「质量 × 难易度」索引 →
                   </button>
                 </div>
 

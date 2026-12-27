@@ -35,7 +35,7 @@ const STACK_LAYERS: StackLayer[] = [
   },
   {
     level: 'L5',
-    name: '现代推理系统与极致优化 [核心专项]',
+    name: '现代推理系统与性能工程 [重点模块]',
     enName: 'vLLM V1 · SGLang · Chunked Prefill · Paged/Radix · FP8/FP4 · MTP · PD 分离',
     focus: true,
     moduleId: 'mod4',
@@ -58,7 +58,7 @@ const STACK_LAYERS: StackLayer[] = [
     keywords: ['AllReduce / RS+AG', 'NVLink vs RDMA 域', '1F1B 气泡控制', 'AllToAll EP 路由'],
     bottleneck: '高频跨节点同步通信与 MoE 热点专家长尾 Straggler',
     ruleOfThumb: 'TP 锁死在机内 NVLink 域（≤8 卡），PP/DP/CP 跨节点走 RDMA 并做计算-通信重叠。',
-    shift2026: '从单纯 DDP/ZeRO 演进到 5D 协同，DeepSeek DualPipe 与 DeepEP 将通信隐藏推向极致。',
+    shift2026: '从单纯 DDP/ZeRO 演进到 5D 协同，DeepSeek DualPipe 与 DeepEP 把通信与计算充分重叠。',
   },
   {
     level: 'L3',

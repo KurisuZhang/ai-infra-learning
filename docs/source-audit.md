@@ -1,8 +1,26 @@
 # AI Infra 2025–2026 资料全景审计与选课路线报告
 
 > **审计日期**：2026-12-27  
-> **目标学习者画像**：具备扎实 CS / ML / DL 基础的计算机本硕学习者，目标是从传统深度学习（2018–2023 范式）高效跃迁至 **2025–2026 最通用、最前沿的 AI Infra 体系**，并**重点深耕现代推理系统与极致优化（Inference Optimization）**。  
-> **配套结构化数据**：[source-audit.json](file:///Users/lin/Desktop/ai-infra/docs/source-audit.json)
+> **目标学习者画像**：具备扎实 CS / ML / DL 基础的计算机本硕学习者，目标是从传统深度学习（2018–2023 范式）高效跃迁至 **2025–2026 通用主流 AI Infra 体系**，并**重点深耕现代推理系统优化（Inference Optimization）**。  
+> **配套结构化数据**：[source-audit.json](file:///Users/lin/Desktop/ai-infra/docs/source-audit.json) ｜ **19 课逐节深链接与精确 PDF 页码清单**：[deep-links-verified.json](file:///Users/lin/Desktop/ai-infra/docs/deep-links-verified.json)
+
+---
+
+## 0. 「难易度 × 质量」二维阅读总览（Phase 3 精读直达体系）
+
+针对日常学习中最常见的两类痛点——「只给首页找不到对应章节」以及「零前置被甩进 40 页原始论文」——我们在 Phase 3 对全部 18 份资料建立了 **难易度（L1–L4）× 综合质量排序（Rank #1–#18）** 二维坐标系，并将 19 节课程的参考资料全部校准为 **具体章节 URL / 本地 PDF 物理页码 `#page=N` / 核验过的单集视频（Bilibili BV / YouTube） / 带跳读指南的可选论文**（详见 [deep-links-verified.json](file:///Users/lin/Desktop/ai-infra/docs/deep-links-verified.json)）。
+
+| 难度阶梯 | 定位与前置要求 | 精选推荐资料（按综合质量 Rank 排序，已剔除 2 份过时/重复源） |
+| :--- | :--- | :--- |
+| **L1 入门直觉** | 零底层硬件前置，10–20 分钟先建立画面感与工程账本直觉 | `#3` [AI-Infra-Handbook](https://ai-infra-handbook.sunxiaohui2022.workers.dev/l/62)（你的原资料，`/l/1`–`/l/160` 逐讲直达） · `#14` [yeasy/llm_internals](https://yeasy.gitbook.io/llm_internals/di-san-bu-fen-tui-li-yu-bu-shu-pian/10_inference_optimization/10.2_kv_cache) · `#15` [AIInfraGuide](https://caomaolufei.github.io/AIInfraGuide/inference/%E6%A8%A1%E5%9D%97%E5%9B%9B-%E6%8E%A8%E7%90%86%E4%BC%98%E5%8C%96/%E7%AC%AC2%E7%AB%A0-%E6%8E%A8%E7%90%86%E5%BC%95%E6%93%8E%E6%A0%B8%E5%BF%83%E6%8A%80%E6%9C%AF/21-pagedattention) · 另搭配 [Horace He GPU Brrr](https://horace.io/brrr_intro.html) 与 [图解大模型 PDF](file:///Users/lin/Desktop/ai-infra/%E5%9B%BE%E8%A7%A3%E5%A4%A7%E6%A8%A1%E5%9E%8B_%E7%94%9F%E6%88%90%E5%BC%8FAI%E5%8E%9F%E7%90%86%E4%B8%8E%E5%AE%9E%E6%88%98_Jay_Alammar,_Maartey.pdf) 仅 3 处图解页（`#page=113`/`340`/`370`） |
+| **L2 系统教材与深度文档** | 读完 L1 后切入，系统掌握定量 Roofline、显存账本与架构设计 | `#1` [AI-Infra-Book.pdf](file:///Users/lin/Desktop/ai-infra/AI-Infra-Book.pdf)（你的原资料，本地 `#page=N` 精确到节） · `#4` [JAX Scaling Book](https://jax-ml.github.io/scaling-book/roofline/)（`/roofline/` `/gpus/` `/sharding/` `/inference/`） · `#5` [vLLM V1 & SGLang 官方博客](https://blog.vllm.ai/blog/2025-09-05-anatomy-of-vllm) · `#6` [HF Ultra-Scale Playbook](https://nanotron-ultrascale-playbook.static.hf.space/index.html#5d_parallelism_in_a_nutshell) |
+| **L3 源码实战与工程基准** | 配套单集精讲视频、Notebook、极简推理引擎源码与真实 Benchmark | `#2` [AISPE 双语站](https://aispe.notlate.cn/chapters/ch06/) + `cfregly/ai-performance-engineering` · `#7` [nano-vllm](https://github.com/GeeeekExplorer/nano-vllm/blob/main/nanovllm/engine/model_runner.py) & [mini-sglang](https://github.com/sgl-project/mini-sglang/blob/main/python/minisgl/kvcache/radix_cache.py) · `#8` [Stanford CS336 作业](https://github.com/stanford-cs336/assignment2-systems) · `#9` [hugging-infra](https://github.com/datawhalechina/hugging-infra/blob/main/03_Triton_Kernels/11_Triton_Flash_Attention.ipynb)（你的原资料） · `#10` [verl & TorchTitan](https://github.com/verl-project/verl/tree/main/examples/grpo_trainer) · `#12` [Triton-Puzzles-Lite & GPU MODE](https://github.com/SiriusNEO/Triton-Puzzles-Lite) |
+| **L4 前沿内核与集群参考** | 进阶选读（课程中默认折叠，均附前置条件与只读指定章节建议） | `#11` [DeepSeek Open-Infra](https://github.com/deepseek-ai/open-infra-index)（FlashMLA/DeepEP/DeepGEMM/DualPipe） · `#13` [FlashInfer](https://flashinfer.ai/2024/02/02/cascade-inference.html) · `#16` [FlashAttention-3/4](https://github.com/Dao-AILab/flash-attention) · 各课精选 arXiv 原始论文（均附精确节号/图表跳读指南） |
+| **已剔除/归档（2 份）** | 不再出现在每日课程推荐列表中 | `#17` `llm-algo-leetcode`（旧链重名，已完全迁移至 `hugging-infra`） · `#18` `图解大模型 PDF` 整体（Ch4–11 共 70% 为传统 NLP/应用层，仅保留 3 处视觉页作 L1 辅助） |
+
+### 本地 PDF 物理页码校准速查（避免印刷页码与 PDF 物理页码偏差）
+- **AI-Infra-Book.pdf**（前言罗马页占 10 页，物理页 = 印刷页 + 10）：`1.2` p.17 · `1.3` p.21 · `2.3` KV/GQA/MLA p.44 · `2.4` MoE p.57 · `4.1` 加速器架构 p.118 · `5.2` 算子分块 p.179 · `5.4` 编译器 p.194 · `6.2` 六种并行 p.222 · `6.4` 集合通信 p.238 · `7.1` 数据中心网络 p.271 · `8.1` 推理执行 p.327 · `8.2` 批处理 p.330 · `8.3` KV 缓存 p.337 · `8.4` 量化压缩 p.346 · `8.5` 推测解码 p.352 · `8.6` 配置选型 p.357 · `9.2` PD 分离 p.368 · `9.3` AF 分离 p.375 · `9.4` MoE 专家均衡 p.382 · `9.5` KV 路由 p.390 · `10.1` 训练估算 p.410 · `10.2` 分片重计算 p.416 · `10.3` 流水重叠 p.425 · `10.4` 容错 Checkpoint p.436 · `10.5` RL 训练系统 p.443。
+- **图解大模型 PDF**（扉页与译者序占 32 页，物理页 = 印刷页 + 32）：`3.2.1` GQA/MQA p.113 · `3.2.2–3.2.3` RMSNorm/SwiGLU/RoPE p.115–118 · `12.2–12.3` LoRA/QLoRA p.340–353 · `附录 A` 图解 DeepSeek-R1 p.370。
 
 ---
 

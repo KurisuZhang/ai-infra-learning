@@ -8,6 +8,10 @@ export type HardwareTier = 'mac' | 'colab' | 'gpu96';
 
 export type NotebookRuntimeTier = 'colab_ultra' | 'rtx_pro_6000';
 
+export type DifficultyLevel = 'L1' | 'L2' | 'L3' | 'L4';
+
+export type AnchorFormat = 'article' | 'pdf' | 'video' | 'code' | 'paper';
+
 export type AuditVerdict =
   | 'keep_core'
   | 'selective'
@@ -37,6 +41,10 @@ export interface SourceAuditItem {
   keepParts: string[];
   dropOrCautionParts: string[];
   bestForLabs: string[];
+  // Phase 3: Difficulty × Quality classification (optional for backwards compat)
+  difficultyLevel?: DifficultyLevel;
+  difficultyLabel?: string;
+  qualityRank?: number;
 }
 
 export interface TopicLabRecommendation {
@@ -160,6 +168,15 @@ export interface LessonSourceAnchor {
   location: string;
   note: string;
   url?: string;
+  // Phase 3: 4-tier Difficulty × Quality deep-link fields (optional for backwards compat)
+  level?: DifficultyLevel;
+  format?: AnchorFormat;
+  qualityScore?: number;
+  estimatedMinutes?: number;
+  pdfPage?: number;
+  isUserSource?: boolean;
+  prerequisite?: string;
+  readGuide?: string;
 }
 
 export interface LessonDef {

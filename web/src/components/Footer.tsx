@@ -19,7 +19,7 @@ export function Footer({ onNavigate }: FooterProps) {
               </span>
             </div>
             <p className="mt-1.5 text-xs text-ink-muted dark:text-slate-400 max-w-xl leading-relaxed">
-              面向 CS 本硕进阶学习者，以 Distill.pub 交互式技术出版美学融合定量 Roofline 直觉、10 大浏览器端模拟器、权威资料甄别矩阵与 Mac / Colab / RTX PRO 6000 (96GB Blackwell) 三档实战代码。
+              面向 CS 本硕工程师的交互式系统学习工作台：定量 Roofline 分析、10 个浏览器实时模拟器、按难易度与质量分级的原资料直达，以及 16 份 Colab Ultra / RTX PRO 6000 说明型 Notebook。
             </p>
           </div>
 

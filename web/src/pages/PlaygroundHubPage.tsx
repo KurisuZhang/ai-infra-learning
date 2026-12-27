@@ -69,7 +69,7 @@ export function PlaygroundHubPage({ initialSimId, onNavigate }: PlaygroundHubPag
           {(
             [
               ['all', '全部 (10)'],
-              ['inference', '推理优化专项 (5)'],
+              ['inference', '推理优化 (5)'],
               ['core', '底层核心系统 (5)'],
             ] as const
           ).map(([key, label]) => (
